@@ -8,7 +8,6 @@ import (
 	"net/http"
 	"sync"
 
-	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoUtils/httpclient"
 	jsoniter "github.com/json-iterator/go"
 )
 
@@ -57,7 +56,7 @@ type httpClient struct {
 func NewMiddlewareHTTPClient() HTTPClient {
 	httpOnce.Do(func() {
 		client = &httpClient{
-			client: httpclient.NewRawHTTPClient(),
+			client: NewRawHTTPClient(),
 		}
 	})
 
