@@ -1,7 +1,7 @@
 package access_control
 
 //go:generate go get golang.org/x/tools/cmd/stringer
-//go:generate $GOPATH/bin/stringer -type=AppType
+//go:generate $GOPATH/bin/stringer -type=ResourceType
 //go:generate go mod tidy
 type ResourceType int32
 
