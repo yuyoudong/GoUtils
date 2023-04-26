@@ -53,10 +53,10 @@ type httpClient struct {
 }
 
 // NewHTTPClient 创建HTTP客户端对象
-func NewMiddlewareHTTPClient() HTTPClient {
+func NewMiddlewareHTTPClient(hc *http.Client) HTTPClient {
 	httpOnce.Do(func() {
 		client = &httpClient{
-			client: NewRawHTTPClient(),
+			client: hc,
 		}
 	})
 
