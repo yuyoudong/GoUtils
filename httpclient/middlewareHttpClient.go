@@ -2,6 +2,7 @@ package httpclient
 
 import (
 	"bytes"
+	"context"
 	"errors"
 	"fmt"
 	"io/ioutil"
@@ -36,10 +37,10 @@ func (err ExHTTPError) Error() string {
 
 // HTTPClient HTTP客户端服务接口
 type HTTPClient interface {
-	Get(url string, headers map[string]string) (respParam interface{}, err error)
-	Post(url string, headers map[string]string, reqParam interface{}) (respCode int, respParam interface{}, err error)
-	Put(url string, headers map[string]string, reqParam interface{}) (respCode int, respParam interface{}, err error)
-	Delete(url string, headers map[string]string) (respParam interface{}, err error)
+	Get(ctx context.Context, url string, headers map[string]string) (respParam interface{}, err error)
+	Post(ctx context.Context, url string, headers map[string]string, reqParam interface{}) (respCode int, respParam interface{}, err error)
+	Put(ctx context.Context, url string, headers map[string]string, reqParam interface{}) (respCode int, respParam interface{}, err error)
+	Delete(ctx context.Context, url string, headers map[string]string) (respParam interface{}, err error)
 }
 
 var (
@@ -64,8 +65,8 @@ func NewMiddlewareHTTPClient(hc *http.Client) HTTPClient {
 }
 
 // Get http client get
-func (c *httpClient) Get(url string, headers map[string]string) (respParam interface{}, err error) {
-	req, err := http.NewRequest("GET", url, nil)
+func (c *httpClient) Get(ctx context.Context, url string, headers map[string]string) (respParam interface{}, err error) {
+	req, err := http.NewRequestWithContext(ctx, "GET", url, nil)
 	if err != nil {
 		return
 	}
@@ -75,7 +76,7 @@ func (c *httpClient) Get(url string, headers map[string]string) (respParam inter
 }
 
 // Post http client post
-func (c *httpClient) Post(url string, headers map[string]string, reqParam interface{}) (respCode int, respParam interface{}, err error) {
+func (c *httpClient) Post(ctx context.Context, url string, headers map[string]string, reqParam interface{}) (respCode int, respParam interface{}, err error) {
 	var reqBody []byte
 	if v, ok := reqParam.([]byte); ok {
 		reqBody = v
@@ -86,7 +87,7 @@ func (c *httpClient) Post(url string, headers map[string]string, reqParam interf
 		}
 	}
 
-	req, err := http.NewRequest("POST", url, bytes.NewReader(reqBody))
+	req, err := http.NewRequestWithContext(ctx, "POST", url, bytes.NewReader(reqBody))
 	if err != nil {
 		return
 	}
@@ -96,13 +97,13 @@ func (c *httpClient) Post(url string, headers map[string]string, reqParam interf
 }
 
 // Put http client put
-func (c *httpClient) Put(url string, headers map[string]string, reqParam interface{}) (respCode int, respParam interface{}, err error) {
+func (c *httpClient) Put(ctx context.Context, url string, headers map[string]string, reqParam interface{}) (respCode int, respParam interface{}, err error) {
 	reqBody, err := jsoniter.Marshal(reqParam)
 	if err != nil {
 		return
 	}
 
-	req, err := http.NewRequest("PUT", url, bytes.NewReader(reqBody))
+	req, err := http.NewRequestWithContext(ctx, "PUT", url, bytes.NewReader(reqBody))
 	if err != nil {
 		return
 	}
@@ -112,8 +113,8 @@ func (c *httpClient) Put(url string, headers map[string]string, reqParam interfa
 }
 
 // Delete http client delete
-func (c *httpClient) Delete(url string, headers map[string]string) (respParam interface{}, err error) {
-	req, err := http.NewRequest("DELETE", url, nil)
+func (c *httpClient) Delete(ctx context.Context, url string, headers map[string]string) (respParam interface{}, err error) {
+	req, err := http.NewRequestWithContext(ctx, "DELETE", url, nil)
 	if err != nil {
 		return
 	}
