@@ -87,6 +87,8 @@ func (c *httpClient) Post(ctx context.Context, url string, headers map[string]st
 		}
 	}
 
+	LogBody(ctx, "http request body", reqBody)
+
 	req, err := http.NewRequestWithContext(ctx, "POST", url, bytes.NewReader(reqBody))
 	if err != nil {
 		return
@@ -102,6 +104,8 @@ func (c *httpClient) Put(ctx context.Context, url string, headers map[string]str
 	if err != nil {
 		return
 	}
+
+	LogBody(ctx, "http request body", reqBody)
 
 	req, err := http.NewRequestWithContext(ctx, "PUT", url, bytes.NewReader(reqBody))
 	if err != nil {
@@ -141,6 +145,12 @@ func (c *httpClient) httpDo(req *http.Request, headers map[string]string) (respC
 		}
 	}()
 	body, err := ioutil.ReadAll(resp.Body)
+	if err != nil {
+		return
+	}
+
+	LogBody(req.Context(), "response body", body)
+
 	respCode = resp.StatusCode
 	if (respCode < http.StatusOK) || (respCode >= http.StatusMultipleChoices) {
 		httpErr := HTTPError{}
