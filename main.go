@@ -3,7 +3,7 @@ package main
 import (
 	"fmt"
 
-	"devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoUtils/utilities"
+	"github.com/yuyoudong/GoUtils/utilities"
 )
 
 func main() {

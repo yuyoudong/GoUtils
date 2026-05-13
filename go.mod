@@ -1,4 +1,4 @@
-module devops.aishu.cn/AISHUDevOps/AnyFabric/_git/GoUtils
+module github.com/yuyoudong/GoUtils
 
 go 1.18
 
